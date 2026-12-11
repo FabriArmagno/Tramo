@@ -21,7 +21,7 @@ public class SiniestroMapper {
      * El vehículo y el productor los busca y valida el servicio (que existan y sean del taller);
      * el mapper solo copia datos.
      */
-    public Siniestro toEntity(NuevoSiniestroRequest r, Vehiculo vehiculo, Productor productor) {
+    /*public Siniestro toEntity(NuevoSiniestroRequest r, Vehiculo vehiculo, Productor productor) {
         Siniestro s = new Siniestro();
         s.setNumeroSiniestro(r.numeroSiniestro().trim());
         s.setCompania(r.compania().trim());
@@ -36,7 +36,7 @@ public class SiniestroMapper {
     }
 
     /** Vehículo y productor son LAZY: llamarlo dentro de la transacción del servicio. */
-    public SiniestroResponse toResponse(Siniestro s) {
+    /*public SiniestroResponse toResponse(Siniestro s) {
         return new SiniestroResponse(
                 s.getId(),
                 s.getNumeroSiniestro(),
@@ -50,5 +50,5 @@ public class SiniestroMapper {
                 vehiculoMapper.toResponse(s.getVehiculo()),
                 productorMapper.toResponse(s.getProductor())
         );
-    }
+    }*/
 }

@@ -5,6 +5,8 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.movimiento.Movimiento;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.enums.EstadoSiniestro;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller.Taller;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.trabajoAparte.TrabajoAparte;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.turno.Turno;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.vehiculo.Vehiculo;
 import jakarta.persistence.*;
 import lombok.Getter;
@@ -81,8 +83,8 @@ public class Siniestro {
     @OneToMany(mappedBy = "siniestro", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TrabajoAparte> trabajosAparte = new ArrayList<>();
 
-    @OneToOne(mappedBy = "siniestro", cascade = CascadeType.ALL, orphanRemoval = true)
-    private MailOrigen mailOrigen;
+    /*@OneToOne(mappedBy = "siniestro", cascade = CascadeType.ALL, orphanRemoval = true)
+    private MailOrigen mailOrigen;*/
 
     @PrePersist
     void prePersist() {
