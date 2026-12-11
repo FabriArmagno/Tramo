@@ -1,5 +1,6 @@
 package com.Franco_Triboulard.Fabricio_Armagno.tramos.productor;
 
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.usuario.Usuario;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -19,15 +20,9 @@ public class Productor {
     @Column(nullable = false, length = 80)
     private String nroMatricula;
 
-    @Column(nullable = false, length = 80)
-    private String nombre;
-
-    @Column(nullable = false, length = 80)
-    private String apellido;
-
-    @Column(length = 30)
     private String telefono;
 
-    @Column(nullable = false, length = 80)
-    private String email;
+    @OneToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "usuario_id", nullable = false, unique = true)
+    private Usuario usuario;
 }

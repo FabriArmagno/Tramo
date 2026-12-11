@@ -19,7 +19,7 @@ public class UsuarioService {
     private final PasswordEncoder passwordEncoder;
 
     @Transactional
-    public Usuario crear(NuevoUsuarioRequest datos, Rol rol, Taller taller, Productor productor) {
+    public Usuario crear(NuevoUsuarioRequest datos, Rol rol, Taller taller) {
         String email = normalizarEmail(datos.email());
         if (usuarioRepository.existsByEmail(email)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un usuario con ese email");
@@ -33,7 +33,6 @@ public class UsuarioService {
         usuario.setRol(rol);
         usuario.setActivo(true);
         usuario.setTaller(taller);
-        usuario.setProductor(productor);
         return usuarioRepository.save(usuario);
     }
 

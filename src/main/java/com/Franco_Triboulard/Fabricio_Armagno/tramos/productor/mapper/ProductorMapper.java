@@ -1,25 +1,36 @@
 package com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.mapper;
 
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.dto.NuevoProductorRequest;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.dto.ProductorResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.usuario.Usuario;
 import org.springframework.stereotype.Component;
 
 @Component
 public class ProductorMapper {
 
+    /** El usuario es LAZY: llamarlo dentro de la transacción del servicio. */
     public ProductorResponse toResponse(Productor p) {
         if (p == null) {
             return null;
         }
-        return new ProductorResponse(p.getId(), p.getNombre(), p.getApellido(), p.getTelefono());
+        Usuario u = p.getUsuario();
+        return new ProductorResponse(
+                p.getId(),
+                u.getNombre(),
+                u.getApellido(),
+                u.getEmail(),
+                p.getNroMatricula(),
+                p.getTelefono()
+        );
     }
 
-    public static Productor toEntity(ProductorResponse p) {
+    /** El usuario lo crea antes el servicio (UsuarioService); acá solo se copian los datos propios del productor. */
+    public Productor toEntity(NuevoProductorRequest r, Usuario usuario) {
         Productor productor = new Productor();
-        productor.setId(p.id());
-        productor.setNombre(p.nombre());
-        productor.setApellido(p.apellido());
-        productor.setTelefono(p.telefono());
+        productor.setUsuario(usuario);
+        productor.setNroMatricula(r.nroMatricula().trim());
+        productor.setTelefono(r.telefono() != null ? r.telefono().trim() : null);
         return productor;
     }
 }

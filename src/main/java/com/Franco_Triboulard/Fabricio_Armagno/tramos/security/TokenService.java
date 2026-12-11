@@ -1,5 +1,6 @@
 package com.Franco_Triboulard.Fabricio_Armagno.tramos.security;
 
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.usuario.Rol;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.usuario.Usuario;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
@@ -32,7 +33,7 @@ public class TokenService {
                 .claim(Claims.ROL, usuario.getRol().name());
 
         // Los claims nulos no se agregan: un SUPER_ADMIN no tiene tallerId, un ADMIN no tiene productorId.
-        if (usuario.getTaller() != null) {
+        if (usuario.getTaller() != null && usuario.getRol() != Rol.PRODUCTOR) {
             claims.claim(Claims.TALLER_ID, usuario.getTaller().getId());
         }
         if (usuario.getProductor() != null) {

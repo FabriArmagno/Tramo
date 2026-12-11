@@ -14,5 +14,13 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class ProductorService {
+    private final ProductorRepository productorRepository;
+
+    public ProductorResponse crearProductor(NuevoProductorRequest nuevoProductor, Long idTaller) {
+        if (productorRepository.existsByNroMatricula(nuevoProductor.nroMatricula())){
+            
+        }
+
+    }
 
 }

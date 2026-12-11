@@ -49,7 +49,7 @@ public class Usuario {
     @JoinColumn(name = "taller_id")
     private Taller taller;
 
-    @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "productor_id", unique = true)
+    @OneToOne(mappedBy = "usuario", fetch = FetchType.LAZY)
     private Productor productor;
+
 }
