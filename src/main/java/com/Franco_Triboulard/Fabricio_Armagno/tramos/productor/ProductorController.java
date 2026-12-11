@@ -19,17 +19,5 @@ import java.util.List;
 @PreAuthorize("hasRole('ADMIN')")
 public class ProductorController {
 
-    private final ProductorService productorService;
 
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public ProductorResponse crear(@AuthenticationPrincipal Jwt jwt,
-                                   @RequestBody @Valid NuevoProductorRequest request) {
-        return productorService.crear(UsuarioActual.de(jwt).tallerIdRequerido(), request);
-    }
-
-    @GetMapping
-    public List<ProductorResponse> listar(@AuthenticationPrincipal Jwt jwt) {
-        return productorService.listar(UsuarioActual.de(jwt).tallerIdRequerido());
-    }
 }

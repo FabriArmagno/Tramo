@@ -6,5 +6,5 @@ import java.util.List;
 
 public interface ProductorRepository extends JpaRepository<Productor, Long> {
 
-    List<Productor> findByTallerIdOrderByApellidoAscNombreAsc(Long tallerId);
+    List<Productor> findByTalleresIdOrderByApellidoAscNombreAsc(Long tallerId);
 }
