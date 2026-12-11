@@ -1,13 +1,9 @@
 package com.Franco_Triboulard.Fabricio_Armagno.tramos.productor;
 
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller.Taller;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
-
-import java.util.HashSet;
-import java.util.Set;
 
 @Entity
 @Table(name = "productor")
@@ -34,11 +30,4 @@ public class Productor {
 
     @Column(nullable = false, length = 80)
     private String email;
-
-    @ManyToMany(fetch = FetchType.LAZY)
-    @JoinTable(name = "productor_taller",
-            joinColumns = @JoinColumn(name = "productor_id"),
-            inverseJoinColumns = @JoinColumn(name = "taller_id"))
-    private Set<Taller> talleres = new HashSet<>();
-
 }

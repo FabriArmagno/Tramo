@@ -9,6 +9,7 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Entity
+@Table(name = "taller_productor")
 @Data
 public class TallerProductor {
 
