@@ -19,7 +19,6 @@ public class Movimiento {
     @JoinColumn(name = "siniestro_id", nullable = false)
     private Siniestro siniestro;
 
-    /** Null si es solo una observación sin cambio de estado. */
     @Enumerated(EnumType.STRING)
     @Column(length = 30)
     private EstadoSiniestro estado;

@@ -19,7 +19,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "siniestro")
+@Table(name = "siniestro",
+        uniqueConstraints = @UniqueConstraint(name = "uk_siniestro_taller_compania_nro",
+                columnNames = {"taller_id", "compania_id", "nro_siniestro"}))
 @Getter
 @Setter
 @NoArgsConstructor
@@ -89,5 +91,15 @@ public class Siniestro {
     @PrePersist
     void prePersist() {
         if (fechaCreacion == null) fechaCreacion = LocalDateTime.now();
+    }
+
+    public void agregarMovimiento(Movimiento m){
+        movimientos.add(m);
+        m.setSiniestro(this);
+    }
+
+    public void agregarTurno(Turno t){
+        turnos.add(t);
+        t.setSiniestro(this);
     }
 }

@@ -24,8 +24,11 @@ public class Vehiculo {
     @Column(nullable = false, length = 7)
     private String patente;
 
-    private String marcaModelo;
-    private String anio;
+    private String marca;
+
+    private String modelo;
+
+    private Integer anio;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "taller_id", nullable = false)

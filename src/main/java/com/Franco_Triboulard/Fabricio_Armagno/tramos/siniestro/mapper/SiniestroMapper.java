@@ -17,38 +17,45 @@ public class SiniestroMapper {
     private final VehiculoMapper vehiculoMapper;
     private final ProductorMapper productorMapper;
 
-    /**
-     * El vehículo y el productor los busca y valida el servicio (que existan y sean del taller);
-     * el mapper solo copia datos.
-     */
-    /*public Siniestro toEntity(NuevoSiniestroRequest r, Vehiculo vehiculo, Productor productor) {
+    public Siniestro toEntity(NuevoSiniestroRequest r, Vehiculo vehiculo, Productor productor) {
         Siniestro s = new Siniestro();
-        s.setNumeroSiniestro(r.numeroSiniestro().trim());
-        s.setCompania(r.compania().trim());
+        s.setNroSiniestro(r.numeroSiniestro().trim());
         s.setFechaSiniestro(r.fechaSiniestro());
-        s.setAsegurado(r.asegurado().trim());
-        s.setTelefonoAsegurado(r.telefonoAsegurado());
-        s.setDaniosDeclarados(r.daniosDeclarados());
-        s.setNroPoliza(r.nroPoliza());
+        s.setAseguradoNombre(r.nombreAsegurado().trim());
+        s.setAseguradoTelefono(trimONull(r.telefonoAsegurado()));
+        s.setDaniosDeclarados(trimONull(r.daniosDeclarados()));
+        s.setNroPoliza(trimONull(r.nroPoliza()));
         s.setVehiculo(vehiculo);
         s.setProductor(productor);
         return s;
     }
 
-    /** Vehículo y productor son LAZY: llamarlo dentro de la transacción del servicio. */
-    /*public SiniestroResponse toResponse(Siniestro s) {
+    public SiniestroResponse toResponse(Siniestro s) {
+        if (s == null) {
+            return null;
+        }
         return new SiniestroResponse(
                 s.getId(),
-                s.getNumeroSiniestro(),
-                s.getCompania(),
+                s.getNroSiniestro(),
+                s.getCompania() != null ? s.getCompania().getNombre() : null,
                 s.getFechaSiniestro(),
-                s.getAsegurado(),
-                s.getTelefonoAsegurado(),
+                s.getAseguradoNombre(),
+                s.getAseguradoTelefono(),
                 s.getDaniosDeclarados(),
                 s.getNroPoliza(),
-                s.getFechaIngresoTaller(),
+                s.getEstadoActual(),
+                s.isFueraDelTaller(),
+                s.getFechaCreacion(),
                 vehiculoMapper.toResponse(s.getVehiculo()),
                 productorMapper.toResponse(s.getProductor())
         );
-    }*/
+    }
+
+    private String trimONull(String valor) {
+        if (valor == null) {
+            return null;
+        }
+        String t = valor.trim();
+        return t.isEmpty() ? null : t;
+    }
 }

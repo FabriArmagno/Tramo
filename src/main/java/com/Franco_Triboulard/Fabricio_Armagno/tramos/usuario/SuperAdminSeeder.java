@@ -33,7 +33,7 @@ public class SuperAdminSeeder implements CommandLineRunner {
             log.warn("No hay SUPER_ADMIN. Definí SUPERADMIN_EMAIL y SUPERADMIN_PASSWORD (mínimo 8 caracteres) para crearlo.");
             return;
         }
-        usuarioService.crear(new NuevoUsuarioRequest("Super", "Admin", email, password), Rol.SUPER_ADMIN, null, null);
+        usuarioService.crear(new NuevoUsuarioRequest("Super", "Admin", email, password), Rol.SUPER_ADMIN, null);
         log.info("Se creó el SUPER_ADMIN {}", UsuarioService.normalizarEmail(email));
     }
 }

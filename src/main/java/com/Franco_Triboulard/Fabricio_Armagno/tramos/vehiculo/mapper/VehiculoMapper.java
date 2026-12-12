@@ -11,6 +11,6 @@ public class VehiculoMapper {
         if (v == null) {
             return null;
         }
-        return new VehiculoResponse(v.getId(), v.getPatente(), v.getMarcaModelo(), v.getAnio());
+        return new VehiculoResponse(v.getId(), v.getPatente(), v.getMarca(), v.getModelo(), v.getAnio());
     }
 }

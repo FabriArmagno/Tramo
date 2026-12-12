@@ -2,6 +2,7 @@ package com.Franco_Triboulard.Fabricio_Armagno.tramos.auth;
 
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.auth.dto.LoginRequest;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.auth.dto.UsuarioLogueadoResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.auth.mapper.AuthMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.security.TokenService;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.security.UsuarioActual;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.usuario.Usuario;
@@ -29,6 +30,7 @@ public class AuthService {
     private final UsuarioRepository usuarioRepository;
     private final PasswordEncoder passwordEncoder;
     private final TokenService tokenService;
+    private final AuthMapper authMapper;
 
     public record ResultadoLogin(String token, UsuarioLogueadoResponse usuario) {
     }
@@ -63,7 +65,7 @@ public class AuthService {
         }
 
         log.info("Login exitoso: {} ({})", email, usuario.getRol());
-        return new ResultadoLogin(tokenService.generar(usuario), UsuarioLogueadoResponse.de(usuario));
+        return new ResultadoLogin(tokenService.generar(usuario), authMapper.toUsuarioLogueado(usuario));
     }
 
     /**
@@ -76,7 +78,7 @@ public class AuthService {
                 .filter(Usuario::isActivo)
                 .filter(u -> u.getTaller() == null || u.getTaller().isActivo())
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Sesión inválida"));
-        return UsuarioLogueadoResponse.de(usuario);
+        return authMapper.toUsuarioLogueado(usuario);
     }
 
     private ResponseStatusException credencialesInvalidas() {
