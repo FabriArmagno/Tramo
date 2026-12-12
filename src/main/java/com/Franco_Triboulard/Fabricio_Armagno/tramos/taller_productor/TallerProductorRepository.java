@@ -8,7 +8,6 @@ import java.util.Optional;
 
 @Repository
 public interface TallerProductorRepository extends JpaRepository<TallerProductor,Long> {
-    // En un TallerProductorRepository (todavía no existe):
     boolean existsByTallerIdAndProductorIdAndEstadoVinculo(Long tallerId, Long productorId, EstadoVinculo estado);
     Optional<TallerProductor> findByTallerIdAndProductorId(Long tallerId, Long productorId);
 }

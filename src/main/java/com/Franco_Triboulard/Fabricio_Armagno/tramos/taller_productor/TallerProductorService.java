@@ -34,9 +34,15 @@ public class TallerProductorService {
         return productorRepository.getReferenceById(productorId);
     }
 
+    /**
+     * Invita al productor al taller: el vínculo queda INVITADO hasta que el productor lo acepte.
+     * - Sin vínculo previo: se crea.
+     * - DESVINCULADO: se reutiliza la fila y se lo vuelve a invitar (tiene que aceptar de nuevo).
+     * - INVITADO o ACTIVO: 409.
+     */
     @Transactional
-    public void vincular (Long tallerId, Productor productor){
-        TallerProductor vinculo =  tallerProductorRepository.findByTallerIdAndProductorId(tallerId,productor.getId())
+    public TallerProductor vincular(Long tallerId, Productor productor){
+        TallerProductor vinculo = tallerProductorRepository.findByTallerIdAndProductorId(tallerId, productor.getId())
                 .orElseGet(TallerProductor::new);
 
         if (vinculo.getId() != null) {
@@ -48,12 +54,12 @@ public class TallerProductorService {
         } else {
             vinculo.setTaller(tallerService.referencia(tallerId));
             vinculo.setProductor(productor);
-        }vinculo.setProductor(productor);
+        }
 
         vinculo.setEstadoVinculo(EstadoVinculo.INVITADO);
         vinculo.setInvitadoEn(LocalDateTime.now());
-        vinculo.setActivadoEn(null); //se activa al aceptar la invitacion.
+        vinculo.setActivadoEn(null); // se completa cuando el productor acepta la invitación
         vinculo.setDesvinculadoEn(null);
-        tallerProductorRepository.save(vinculo);
+        return tallerProductorRepository.save(vinculo);
     }
 }

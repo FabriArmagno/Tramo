@@ -9,7 +9,8 @@ import lombok.Data;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "taller_productor")
+@Table(name = "taller_productor",
+        uniqueConstraints = @UniqueConstraint(name = "uk_taller_productor", columnNames = {"taller_id", "productor_id"}))
 @Data
 public class TallerProductor {
 

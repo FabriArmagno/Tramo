@@ -17,9 +17,11 @@ public class Productor {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, length = 80)
+    // Única: identifica al productor aunque lo carguen varios talleres. Se guarda en mayúsculas y sin espacios.
+    @Column(nullable = false, unique = true, length = 80)
     private String nroMatricula;
 
+    @Column(length = 30)
     private String telefono;
 
     @OneToOne(fetch = FetchType.LAZY, optional = false)
