@@ -21,6 +21,8 @@ import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.List;
+
 @Service
 @RequiredArgsConstructor
 public class SiniestroService {
@@ -55,6 +57,13 @@ public class SiniestroService {
         }
 
         return siniestroMapper.toResponse(siniestroRepository.save(s));
+    }
+
+    @Transactional
+    public List<SiniestroResponse> getSiniestrosByTaller(Long tallerId) {
+        return siniestroRepository.findByTallerIdOrderByFechaCreacionDesc(tallerId).stream()
+                .map(siniestroMapper::toResponse)
+                .toList();
     }
 
     private void validarNoDuplicado(Long tallerId, Long companiaId, String nroSiniestro){

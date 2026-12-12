@@ -6,6 +6,8 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.dto.ProductorResp
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.usuario.Usuario;
 import org.springframework.stereotype.Component;
 
+import java.util.Locale;
+
 @Component
 public class ProductorMapper {
 
@@ -29,7 +31,7 @@ public class ProductorMapper {
     public Productor toEntity(NuevoProductorRequest r, Usuario usuario) {
         Productor productor = new Productor();
         productor.setUsuario(usuario);
-        productor.setNroMatricula(r.nroMatricula().trim());
+        productor.setNroMatricula(r.nroMatricula().trim().toUpperCase(Locale.ROOT));
         productor.setTelefono(r.telefono() != null ? r.telefono().trim() : null);
         return productor;
     }
