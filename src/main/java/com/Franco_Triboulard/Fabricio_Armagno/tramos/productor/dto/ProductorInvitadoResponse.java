@@ -7,13 +7,11 @@ import java.time.LocalDateTime;
 /**
  * Respuesta del alta de productor.
  * - estadoVinculo: siempre INVITADO al crearse; pasa a ACTIVO cuando el productor acepta.
- * - cuentaNueva: true si se creó el usuario con los datos enviados; false si el productor ya existía
- *   (en ese caso el nombre, email y contraseña enviados se ignoraron).
+ * Si el productor ya existía (misma matrícula), el nombre, email y contraseña enviados se ignoran.
  */
 public record ProductorInvitadoResponse(
         ProductorResponse productor,
         EstadoVinculo estadoVinculo,
         LocalDateTime invitadoEn,
-        boolean cuentaNueva
-) {
+        boolean empty) {
 }
