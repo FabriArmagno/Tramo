@@ -2,6 +2,7 @@ package com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro;
 
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.security.UsuarioActual;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.NuevoSiniestroRequest;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroProductorResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroResponse;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -40,5 +41,13 @@ public class SiniestroController {
         Long tallerId = UsuarioActual.de(jwt).tallerIdRequerido();
 
         return ResponseEntity.ok(siniestroService.getSiniestrosByTaller(tallerId));
+    }
+
+    @GetMapping("/productor")
+    @PreAuthorize("hasRole('PRODUCTOR')")
+    public ResponseEntity<List<SiniestroProductorResponse>>getSiniestrosByProductor(@AuthenticationPrincipal Jwt jwt){
+        Long productorId = UsuarioActual.de(jwt).productorIdRequerido();
+
+        return ResponseEntity.ok(siniestroService.getSiniestrosByProductor(productorId));
     }
 }

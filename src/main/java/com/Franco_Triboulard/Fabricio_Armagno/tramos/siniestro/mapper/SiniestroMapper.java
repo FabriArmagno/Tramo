@@ -4,6 +4,7 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.mapper.ProductorMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.Siniestro;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.NuevoSiniestroRequest;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroProductorResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.vehiculo.Vehiculo;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.vehiculo.mapper.VehiculoMapper;
@@ -51,7 +52,27 @@ public class SiniestroMapper {
         );
     }
 
-    private String trimONull(String valor) {
+    public SiniestroProductorResponse toResponseProductor(Siniestro s) {
+        if (s == null) {
+            return null;
+        }
+        return new SiniestroProductorResponse(
+                s.getId(),
+                s.getNroSiniestro(),
+                s.getCompania() != null ? s.getCompania().getNombre() : null,
+                s.getFechaSiniestro(),
+                s.getAseguradoNombre(),
+                s.getAseguradoTelefono(),
+                s.getDaniosDeclarados(),
+                s.getNroPoliza(),
+                s.getEstadoActual(),
+                s.isFueraDelTaller(),
+                s.getFechaCreacion(),
+                vehiculoMapper.toResponse(s.getVehiculo())
+        );
+    }
+
+    private static String trimONull(String valor) {
         if (valor == null) {
             return null;
         }

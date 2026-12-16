@@ -5,6 +5,7 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.compania.CompaniaService;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.movimiento.MovimientoService;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.NuevoSiniestroRequest;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroProductorResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.enums.EstadoSiniestro;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.mapper.SiniestroMapper;
@@ -59,10 +60,16 @@ public class SiniestroService {
         return siniestroMapper.toResponse(siniestroRepository.save(s));
     }
 
-    @Transactional
     public List<SiniestroResponse> getSiniestrosByTaller(Long tallerId) {
         return siniestroRepository.findByTallerIdOrderByFechaCreacionDesc(tallerId).stream()
                 .map(siniestroMapper::toResponse)
+                .toList();
+    }
+
+    public List<SiniestroProductorResponse>getSiniestrosByProductor(Long productorId) {
+        return siniestroRepository.findByProductorIdOrderByFechaCreacionDesc(productorId)
+                .stream()
+                .map(siniestroMapper::toResponseProductor)
                 .toList();
     }
 
