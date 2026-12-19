@@ -48,9 +48,16 @@ public class SiniestroController {
         return ResponseEntity.ok(siniestroService.getSiniestrosByProductor(productorId));
     }
 
-    @GetMapping("/ver/{id}")
-    public ResponseEntity<SiniestroDetalleResponse>getSiniestroById(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id){
+    @GetMapping("/{id}/taller")
+    public ResponseEntity<SiniestroDetalleResponse>getSiniestroByIdAndTaller(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id){
         Long tallerId = UsuarioActual.de(jwt).tallerIdRequerido();
-        return ResponseEntity.ok(siniestroService.getSiniestroById(id,  tallerId));
+        return ResponseEntity.ok(siniestroService.getSiniestroByIdAndTallerId(id,  tallerId));
+    }
+
+    @GetMapping("/{id}/productor")
+    @PreAuthorize("hasRole('PRODUCTOR')")
+    public ResponseEntity<SiniestroDetalleResponse>getSiniestroByIdAndProductor(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id){
+        Long productorId = UsuarioActual.de(jwt).productorIdRequerido();
+        return ResponseEntity.ok(siniestroService.getSiniestroByIdAndProductorId(id, productorId));
     }
 }

@@ -22,6 +22,7 @@ public interface SiniestroRepository extends JpaRepository<Siniestro, Long> {
     List<Siniestro>findByProductorIdOrderByFechaCreacionDesc(Long productorId);
 
     Optional<Siniestro> findByIdAndTallerId(Long siniestroId, Long tallerId);
+    Optional<Siniestro> findByIdAndProductorId(Long siniestroId, Long productorId);
 
     boolean existsByTallerIdAndCompaniaIdAndNroSiniestro(Long tallerId, Long companiaId, String nroSiniestro);
 }

@@ -16,7 +16,7 @@ public class TrabajoAparteMapper {
         );
     }
 
-    public List<TrabajoAparteResponse>toResponse(List<TrabajoAparte> trabajoApartes) {
+    public List<TrabajoAparteResponse>toResponseList(List<TrabajoAparte> trabajoApartes) {
         return trabajoApartes
                 .stream()
                 .map(this::toResponse)

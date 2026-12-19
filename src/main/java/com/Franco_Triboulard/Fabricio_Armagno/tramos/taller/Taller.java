@@ -1,6 +1,5 @@
 package com.Franco_Triboulard.Fabricio_Armagno.tramos.taller;
 
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller_productor.TallerProductor;
 import jakarta.persistence.*;
 import lombok.Data;
 
@@ -15,6 +14,9 @@ public class Taller {
 
     @Column(nullable = false, length = 120)
     private String nombre;
+
+    @Column(nullable = false)
+    private String direccion;
 
     @Column(nullable = false)
     private boolean activo = true;

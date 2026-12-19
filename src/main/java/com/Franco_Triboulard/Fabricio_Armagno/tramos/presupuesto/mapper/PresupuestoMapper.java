@@ -22,7 +22,7 @@ public class PresupuestoMapper {
         );
     }
 
-    public List<PresupuestoResponse> toResponse(List<Presupuesto> presupuestos) {
+    public List<PresupuestoResponse> toResponseList(List<Presupuesto> presupuestos) {
         return presupuestos
                 .stream()
                 .sorted(Comparator.comparing(Presupuesto::getEnviadoEn))

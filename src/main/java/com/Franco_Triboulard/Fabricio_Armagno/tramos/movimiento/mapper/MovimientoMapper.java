@@ -17,7 +17,7 @@ public class MovimientoMapper {
         );
     }
 
-    public List<MovimientoResponse> toResponse(List<Movimiento> movimientos) {
+    public List<MovimientoResponse> toResponseList(List<Movimiento> movimientos) {
         return movimientos.stream()
                 .sorted(Comparator.comparing(Movimiento::getFechaHora).reversed())
                 .map(this::toResponse)

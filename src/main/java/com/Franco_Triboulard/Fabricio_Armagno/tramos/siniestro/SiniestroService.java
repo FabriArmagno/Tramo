@@ -74,11 +74,22 @@ public class SiniestroService {
                 .toList();
     }
 
-    public SiniestroDetalleResponse getSiniestroById(Long idSiniestro, Long tallerId) {
+    public SiniestroDetalleResponse getSiniestroByIdAndTallerId(Long idSiniestro, Long tallerId) {
         Siniestro siniestro = siniestroRepository.findByIdAndTallerId(idSiniestro, tallerId)
-                .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND, "Siniestro no encontrado"));
+                .orElseThrow(this::noEncontrado);
 
         return siniestroMapper.toResponseDetalle(siniestro);
+    }
+
+    public SiniestroDetalleResponse getSiniestroByIdAndProductorId(Long idSiniestro, Long productorId) {
+        Siniestro siniestro = siniestroRepository.findByIdAndProductorId(idSiniestro, productorId)
+                .orElseThrow(this::noEncontrado);
+
+        return siniestroMapper.toResponseDetalle(siniestro);
+    }
+
+    private ResponseStatusException noEncontrado() {
+        return new ResponseStatusException(HttpStatus.NOT_FOUND, "Siniestro no encontrado");
     }
 
     private void validarNoDuplicado(Long tallerId, Long companiaId, String nroSiniestro){

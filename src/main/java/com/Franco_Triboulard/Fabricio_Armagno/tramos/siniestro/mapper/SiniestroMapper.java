@@ -9,6 +9,7 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.NuevoSiniestr
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroDetalleResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroProductorResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller.mapper.TallerMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.trabajoAparte.mapper.TrabajoAparteMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.vehiculo.Vehiculo;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.vehiculo.mapper.VehiculoMapper;
@@ -24,6 +25,7 @@ public class SiniestroMapper {
     private final PresupuestoMapper presupuestoMapper;
     private final MovimientoMapper movimientoMapper;
     private final TrabajoAparteMapper trabajoAparteMapper;
+    private final TallerMapper tallerMapper;
 
     public Siniestro toEntity(NuevoSiniestroRequest r, Vehiculo vehiculo, Productor productor) {
         Siniestro s = new Siniestro();
@@ -87,7 +89,7 @@ public class SiniestroMapper {
         return new SiniestroDetalleResponse(
                 s.getId(),
                 s.getNroSiniestro(),
-                s.getCompania()!=null ? s.getCompania().getNombre() : null,
+                s.getCompania().getNombre(),
                 s.getFechaSiniestro(),
                 s.getNroPoliza(),
                 s.getDaniosDeclarados(),
@@ -97,9 +99,10 @@ public class SiniestroMapper {
                 s.getAseguradoNombre(),
                 s.getAseguradoTelefono(),
                 productorMapper.toResponse(s.getProductor()),
-                movimientoMapper.toResponse(s.getMovimientos()),
-                presupuestoMapper.toResponse(s.getPresupuestos()),
-                trabajoAparteMapper.toResponse(s.getTrabajosAparte())
+                tallerMapper.toResumenResponse(s.getTaller()),
+                movimientoMapper.toResponseList(s.getMovimientos()),
+                presupuestoMapper.toResponseList(s.getPresupuestos()),
+                trabajoAparteMapper.toResponseList(s.getTrabajosAparte())
         );
     }
 

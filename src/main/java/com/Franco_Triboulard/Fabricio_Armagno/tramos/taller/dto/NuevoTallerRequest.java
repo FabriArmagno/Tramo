@@ -9,6 +9,7 @@ import jakarta.validation.constraints.Size;
 /** El SUPER_ADMIN crea el taller junto con su primer ADMIN (el dueño). */
 public record NuevoTallerRequest(
         @NotBlank @Size(max = 120) String nombre,
-        @NotNull @Valid NuevoUsuarioRequest admin
+        @NotNull @Valid NuevoUsuarioRequest admin,
+        @NotBlank String direccion
 ) {
 }
