@@ -5,6 +5,7 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.compania.CompaniaService;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.movimiento.MovimientoService;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.NuevoSiniestroRequest;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroDetalleResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroProductorResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.enums.EstadoSiniestro;
@@ -71,6 +72,13 @@ public class SiniestroService {
                 .stream()
                 .map(siniestroMapper::toResponseProductor)
                 .toList();
+    }
+
+    public SiniestroDetalleResponse getSiniestroById(Long idSiniestro, Long tallerId) {
+        Siniestro siniestro = siniestroRepository.findByIdAndTallerId(idSiniestro, tallerId)
+                .orElseThrow(()->new ResponseStatusException(HttpStatus.NOT_FOUND, "Siniestro no encontrado"));
+
+        return siniestroMapper.toResponseDetalle(siniestro);
     }
 
     private void validarNoDuplicado(Long tallerId, Long companiaId, String nroSiniestro){

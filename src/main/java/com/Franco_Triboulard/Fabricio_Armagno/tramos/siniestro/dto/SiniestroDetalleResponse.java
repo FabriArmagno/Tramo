@@ -1,0 +1,28 @@
+package com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto;
+
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.movimiento.dto.MovimientoResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.presupuesto.dto.PresupuestoResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.dto.ProductorResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.enums.EstadoSiniestro;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.trabajoAparte.dto.TrabajoAparteResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.vehiculo.dto.VehiculoResponse;
+import java.time.LocalDate;
+import java.util.List;
+
+public record SiniestroDetalleResponse(
+        Long id,
+        String numeroSiniestro,
+        String compania,
+        LocalDate fechaSiniestro,
+        String poliza,
+        String daniosDeclarados,
+        EstadoSiniestro estadoActual,
+        boolean fueraDelTaller,
+        VehiculoResponse vehiculoResponse,
+        String nombreAsegurado,
+        String telefonoAsegurado,
+        ProductorResponse productorResponse,
+        List<MovimientoResponse>movimientos,
+        List<PresupuestoResponse> presupuesto,
+        List<TrabajoAparteResponse>trabajoApartes
+) {}

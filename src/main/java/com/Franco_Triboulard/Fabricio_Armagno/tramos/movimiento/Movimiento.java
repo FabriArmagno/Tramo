@@ -29,16 +29,6 @@ public class Movimiento {
     @Column(name = "fecha_hora", nullable = false)
     private LocalDateTime fechaHora;
 
-    // Datos según el paso (quedan null cuando no corresponden)
-    @Column(name = "monto_presupuestado", precision = 14, scale = 2)
-    private BigDecimal montoPresupuestado;   // Orden solicitada / Ampliación
-
-    @Column(name = "monto_franquicia", precision = 14, scale = 2)
-    private BigDecimal montoFranquicia;      // Orden solicitada
-
-    @Column(name = "motivo_rechazo", length = 300)
-    private String motivoRechazo;            // Orden rechazada
-
     @PrePersist
     void prePersist() {
         if (fechaHora == null) fechaHora = LocalDateTime.now();

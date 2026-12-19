@@ -21,5 +21,7 @@ public interface SiniestroRepository extends JpaRepository<Siniestro, Long> {
     @EntityGraph(attributePaths = {"compania", "vehiculo", "productor"})
     List<Siniestro>findByProductorIdOrderByFechaCreacionDesc(Long productorId);
 
+    Optional<Siniestro> findByIdAndTallerId(Long siniestroId, Long tallerId);
+
     boolean existsByTallerIdAndCompaniaIdAndNroSiniestro(Long tallerId, Long companiaId, String nroSiniestro);
 }

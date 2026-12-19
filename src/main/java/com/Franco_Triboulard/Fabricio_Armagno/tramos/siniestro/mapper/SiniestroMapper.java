@@ -1,11 +1,15 @@
 package com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.mapper;
 
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.movimiento.mapper.MovimientoMapper;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.presupuesto.mapper.PresupuestoMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.mapper.ProductorMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.Siniestro;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.NuevoSiniestroRequest;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroDetalleResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroProductorResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.trabajoAparte.mapper.TrabajoAparteMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.vehiculo.Vehiculo;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.vehiculo.mapper.VehiculoMapper;
 import lombok.RequiredArgsConstructor;
@@ -17,6 +21,9 @@ public class SiniestroMapper {
 
     private final VehiculoMapper vehiculoMapper;
     private final ProductorMapper productorMapper;
+    private final PresupuestoMapper presupuestoMapper;
+    private final MovimientoMapper movimientoMapper;
+    private final TrabajoAparteMapper trabajoAparteMapper;
 
     public Siniestro toEntity(NuevoSiniestroRequest r, Vehiculo vehiculo, Productor productor) {
         Siniestro s = new Siniestro();
@@ -69,6 +76,30 @@ public class SiniestroMapper {
                 s.isFueraDelTaller(),
                 s.getFechaCreacion(),
                 vehiculoMapper.toResponse(s.getVehiculo())
+        );
+    }
+
+    public SiniestroDetalleResponse toResponseDetalle(Siniestro s) {
+        if (s == null) {
+            return null;
+        }
+
+        return new SiniestroDetalleResponse(
+                s.getId(),
+                s.getNroSiniestro(),
+                s.getCompania()!=null ? s.getCompania().getNombre() : null,
+                s.getFechaSiniestro(),
+                s.getNroPoliza(),
+                s.getDaniosDeclarados(),
+                s.getEstadoActual(),
+                s.isFueraDelTaller(),
+                vehiculoMapper.toResponse(s.getVehiculo()),
+                s.getAseguradoNombre(),
+                s.getAseguradoTelefono(),
+                productorMapper.toResponse(s.getProductor()),
+                movimientoMapper.toResponse(s.getMovimientos()),
+                presupuestoMapper.toResponse(s.getPresupuestos()),
+                trabajoAparteMapper.toResponse(s.getTrabajosAparte())
         );
     }
 

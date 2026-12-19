@@ -2,7 +2,9 @@ package com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro;
 
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.compania.Compania;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.movimiento.Movimiento;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.presupuesto.Presupuesto;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroDetalleResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.enums.EstadoSiniestro;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller.Taller;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.trabajoAparte.TrabajoAparte;
@@ -84,6 +86,9 @@ public class Siniestro {
 
     @OneToMany(mappedBy = "siniestro", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TrabajoAparte> trabajosAparte = new ArrayList<>();
+
+    @OneToMany(mappedBy = "siniestro", cascade =  CascadeType.ALL, orphanRemoval = true)
+    private List<Presupuesto> presupuestos = new ArrayList<>();
 
     /*@OneToOne(mappedBy = "siniestro", cascade = CascadeType.ALL, orphanRemoval = true)
     private MailOrigen mailOrigen;*/
