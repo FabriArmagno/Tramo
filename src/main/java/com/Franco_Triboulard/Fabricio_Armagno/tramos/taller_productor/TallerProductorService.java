@@ -2,6 +2,8 @@ package com.Franco_Triboulard.Fabricio_Armagno.tramos.taller_productor;
 
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.ProductorRepository;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.dto.ProductorResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.mapper.ProductorMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller.TallerService;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller_productor.dto.InvitacionResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller_productor.enums.EstadoVinculo;
@@ -18,22 +20,21 @@ import java.util.List;
 @RequiredArgsConstructor
 public class TallerProductorService {
     private final TallerProductorRepository tallerProductorRepository;
-    private final ProductorRepository productorRepository;
     private final TallerService tallerService;
+    private final ProductorMapper productorMapper;
 
     public Productor obtenerProductorActivo(Long tallerId, Long productorId){
-        if(productorId == null){
-            return null;
-        }
+        if(productorId == null)return null;
 
-        boolean activo = tallerProductorRepository.existsByTallerIdAndProductorIdAndEstadoVinculo(
-                tallerId, productorId, EstadoVinculo.ACTIVO);
+        return tallerProductorRepository.findProductorActivo(tallerId, productorId)
+                .orElseThrow(() -> new ResponseStatusException(
+                        HttpStatus.BAD_REQUEST, "El productor no esta activo en tu taller"));
+    }
 
-        if(!activo){
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El productor no esta activado en tu taller");
-        }
-
-        return productorRepository.getReferenceById(productorId);
+    public List<ProductorResponse>obtenerProductoresPorTaller(Long tallerId){
+        return productorMapper.toResponseList(
+                tallerProductorRepository.findProductoresPorTallerYEstado(tallerId, EstadoVinculo.ACTIVO)
+        );
     }
 
     /**

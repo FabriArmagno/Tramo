@@ -4,10 +4,7 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.compania.Compania;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.compania.CompaniaService;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.movimiento.MovimientoService;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.NuevoSiniestroRequest;
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroDetalleResponse;
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroProductorResponse;
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.*;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.enums.EstadoSiniestro;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.mapper.SiniestroMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller.Taller;
@@ -24,6 +21,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
+import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -88,8 +86,41 @@ public class SiniestroService {
         return siniestroMapper.toResponseDetalle(siniestro);
     }
 
+    public SiniestroDetalleResponse cambiarProductor(Long idSiniestro, CambioProductorRequest req, Long tallerId) {
+        Siniestro siniestro = siniestroRepository.findByIdAndTallerId(idSiniestro, tallerId)
+                .orElseThrow(this::noEncontrado);
+
+        Productor anterior = siniestro.getProductor();
+        Productor nuevo = tallerProductorService.obtenerProductorActivo(tallerId, req.productorId());
+
+        if(mismoProductor(anterior, nuevo)){
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "El siniestro ya tiene ese productor");
+        }
+
+        siniestro.setProductor(nuevo);
+        movimientoService.nuevoMovimiento(siniestro, null, textoCambio(anterior, nuevo));
+
+        return siniestroMapper.toResponseDetalle(siniestroRepository.save(siniestro));
+    }
+
     private ResponseStatusException noEncontrado() {
         return new ResponseStatusException(HttpStatus.NOT_FOUND, "Siniestro no encontrado");
+    }
+
+    private String textoCambio(Productor anterior, Productor nuevo) {
+        if(anterior==null)return "Se asigno a" + nombre(nuevo) + ".";
+        if(nuevo==null)return "Se quito a " + nombre(anterior) + ". Queda sin productor.";
+        return "Cambio de productor: " + nombre(anterior) + " -> " + nombre(nuevo) + ".";
+    }
+
+    private Boolean mismoProductor(Productor a, Productor b){
+        Long idA = a == null ? null : a.getId();
+        Long idB = b == null ? null : b.getId();
+        return Objects.equals(idA, idB);
+    }
+
+    private String nombre(Productor productor){
+        return productor.getUsuario().getNombre() + " "  + productor.getUsuario().getApellido();
     }
 
     private void validarNoDuplicado(Long tallerId, Long companiaId, String nroSiniestro){

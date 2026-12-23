@@ -6,6 +6,7 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.dto.ProductorResp
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.usuario.Usuario;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.Locale;
 
 @Component
@@ -25,6 +26,10 @@ public class ProductorMapper {
                 p.getNroMatricula(),
                 p.getTelefono()
         );
+    }
+
+    public List<ProductorResponse> toResponseList(List<Productor> p) {
+        return p.stream().map(this::toResponse).toList();
     }
 
     /** El usuario lo crea antes el servicio (UsuarioService); acá solo se copian los datos propios del productor. */
