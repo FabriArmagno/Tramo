@@ -48,7 +48,6 @@ public class SiniestroMapper {
                 s.getId(),
                 s.getNroSiniestro(),
                 s.getCompania() != null ? s.getCompania().getNombre() : null,
-                s.getFechaSiniestro(),
                 s.getAseguradoNombre(),
                 s.getAseguradoTelefono(),
                 s.getDaniosDeclarados(),
@@ -57,7 +56,7 @@ public class SiniestroMapper {
                 s.isFueraDelTaller(),
                 s.getFechaCreacion(),
                 vehiculoMapper.toResponse(s.getVehiculo()),
-                productorMapper.toResponse(s.getProductor())
+                s.getProductor().getUsuario().getNombre() + " " + s.getProductor().getUsuario().getApellido()
         );
     }
 

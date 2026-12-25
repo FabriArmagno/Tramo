@@ -9,7 +9,8 @@ public enum EstadoSiniestro {
     REPUESTOS_RECIBIDOS,
     EN_REPARACION,
     AMPLIACION_SOLICITADA,
-    LISTO_ENTREGA;
+    LISTO_ENTREGA,
+    ENTREGADO;
 
     public static EstadoSiniestro inicial(boolean yaEnTaller){
         return yaEnTaller ? EN_INSPECCION : PENDIENTE_INSPECCION;

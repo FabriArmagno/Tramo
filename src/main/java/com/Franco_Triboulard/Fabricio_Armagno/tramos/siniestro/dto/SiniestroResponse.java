@@ -11,7 +11,6 @@ public record SiniestroResponse(
         Long id,
         String numeroSiniestro,
         String compania,
-        LocalDate fechaSiniestro,
         String asegurado,
         String telefonoAsegurado,
         String daniosDeclarados,
@@ -20,6 +19,6 @@ public record SiniestroResponse(
         boolean fueraDelTaller,
         LocalDateTime fechaCreacion,
         VehiculoResponse vehiculo,
-        ProductorResponse productor
+        String productorNombre
 ) {
 }
