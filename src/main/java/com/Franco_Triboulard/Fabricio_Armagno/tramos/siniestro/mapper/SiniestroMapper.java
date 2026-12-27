@@ -56,7 +56,7 @@ public class SiniestroMapper {
                 s.isFueraDelTaller(),
                 s.getFechaCreacion(),
                 vehiculoMapper.toResponse(s.getVehiculo()),
-                s.getProductor().getUsuario().getNombre() + " " + s.getProductor().getUsuario().getApellido()
+                nombreProductor(s.getProductor())
         );
     }
 
@@ -103,6 +103,14 @@ public class SiniestroMapper {
                 presupuestoMapper.toResponseList(s.getPresupuestos()),
                 trabajoAparteMapper.toResponseList(s.getTrabajosAparte())
         );
+    }
+
+    /** El productor es opcional: null si el siniestro no tiene. */
+    private static String nombreProductor(Productor p) {
+        if (p == null) {
+            return null;
+        }
+        return p.getUsuario().getNombre() + " " + p.getUsuario().getApellido();
     }
 
     private static String trimONull(String valor) {

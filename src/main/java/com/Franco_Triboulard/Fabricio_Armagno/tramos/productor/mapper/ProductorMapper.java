@@ -29,6 +29,16 @@ public class ProductorMapper {
         );
     }
 
+    public List<ProductorResponse> toResponseList(List<Productor> p) {
+        return p.stream().map(this::toResponse).toList();
+    }
+
+    /** Para la búsqueda por matrícula. El usuario es LAZY: llamarlo dentro de la transacción del servicio. */
+    public ProductorEncontradoResponse toEncontrado(Productor p) {
+        Usuario u = p.getUsuario();
+        return new ProductorEncontradoResponse(p.getId(), u.getNombre(), u.getApellido(), p.getNroMatricula());
+    }
+
     /** El usuario lo crea antes el servicio (UsuarioService); acá solo se copian los datos propios del productor. */
     public Productor toEntity(NuevoProductorRequest r, Usuario usuario) {
         Productor productor = new Productor();
