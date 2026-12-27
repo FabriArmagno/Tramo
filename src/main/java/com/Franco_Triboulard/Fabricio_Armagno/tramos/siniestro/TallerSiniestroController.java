@@ -53,4 +53,6 @@ public class TallerSiniestroController {
 
         return ResponseEntity.ok(siniestroService.cambiarProductor(id, request, tallerId));
     }
+
+
 }

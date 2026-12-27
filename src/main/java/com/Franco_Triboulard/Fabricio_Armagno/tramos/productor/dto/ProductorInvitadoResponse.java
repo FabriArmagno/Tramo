@@ -1,17 +1,18 @@
 package com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.dto;
 
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller_productor.enums.EstadoVinculo;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.invitacion.enums.EstadoInvitacion;
 
 import java.time.LocalDateTime;
 
 /**
- * Respuesta del alta de productor.
- * - estadoVinculo: siempre INVITADO al crearse; pasa a ACTIVO cuando el productor acepta.
- * Si el productor ya existía (misma matrícula), el nombre, email y contraseña enviados se ignoran.
+ * Respuesta del alta de un productor NUEVO (vista del ADMIN).
+ * La cuenta queda pendiente de activación (el productor elige su contraseña) y la invitación
+ * a este taller sale en la misma operación: estadoInvitacion siempre PENDIENTE, vence en expiraEn.
  */
 public record ProductorInvitadoResponse(
         ProductorResponse productor,
-        EstadoVinculo estadoVinculo,
-        LocalDateTime invitadoEn,
-        boolean empty) {
+        Long invitacionId,
+        EstadoInvitacion estadoInvitacion,
+        LocalDateTime expiraEn
+) {
 }

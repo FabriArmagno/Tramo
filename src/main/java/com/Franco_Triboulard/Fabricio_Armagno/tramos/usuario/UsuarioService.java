@@ -20,20 +20,61 @@ public class UsuarioService {
 
     @Transactional
     public Usuario crear(NuevoUsuarioRequest datos, Rol rol, Taller taller) {
-        String email = normalizarEmail(datos.email());
-        if (usuarioRepository.existsByEmail(email)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un usuario con ese email");
+        Usuario usuario = nuevoUsuario(datos.nombre(), datos.apellido(), datos.email(), rol, taller);
+        usuario.setPassword(passwordEncoder.encode(datos.password()));
+        return usuarioRepository.save(usuario);
+    }
+
+    @Transactional
+    public Usuario crearSinPassword(String nombre, String apellido, String email, Rol rol) {
+        Usuario usuario = nuevoUsuario(nombre, apellido, email, rol, null);
+        usuario.setPassword(null);
+        return usuarioRepository.save(usuario);
+    }
+
+
+    @Transactional
+    public Usuario activar(Usuario usuario, String password) {
+        if (!usuario.isPendienteDeActivacion()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La cuenta ya está activada");
         }
+        usuario.setPassword(passwordEncoder.encode(password));
+        return usuarioRepository.save(usuario);
+    }
+
+    /** Solo mientras la cuenta está pendiente: una vez activada, el email es de su dueño. */
+    @Transactional
+    public Usuario corregirEmail(Usuario usuario, String email) {
+        if (!usuario.isPendienteDeActivacion()) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "La cuenta ya está activada: el email no se puede cambiar");
+        }
+        String emailNormalizado = normalizarEmail(email);
+        if (!emailNormalizado.equals(usuario.getEmail())) {
+            exigirEmailLibre(emailNormalizado);
+            usuario.setEmail(emailNormalizado);
+        }
+        return usuarioRepository.save(usuario);
+    }
+
+    /** Datos comunes a todas las altas. El email se normaliza y tiene que ser único (409 si ya existe). */
+    private Usuario nuevoUsuario(String nombre, String apellido, String email, Rol rol, Taller taller) {
+        String emailNormalizado = normalizarEmail(email);
+        exigirEmailLibre(emailNormalizado);
 
         Usuario usuario = new Usuario();
-        usuario.setNombre(datos.nombre().trim());
-        usuario.setApellido(datos.apellido().trim());
-        usuario.setEmail(email);
-        usuario.setPassword(passwordEncoder.encode(datos.password()));
+        usuario.setNombre(nombre.trim());
+        usuario.setApellido(apellido.trim());
+        usuario.setEmail(emailNormalizado);
         usuario.setRol(rol);
         usuario.setActivo(true);
         usuario.setTaller(taller);
-        return usuarioRepository.save(usuario);
+        return usuario;
+    }
+
+    private void exigirEmailLibre(String emailNormalizado) {
+        if (usuarioRepository.existsByEmail(emailNormalizado)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Ya existe un usuario con ese email");
+        }
     }
 
     public static String normalizarEmail(String email) {
