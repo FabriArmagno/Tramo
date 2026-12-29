@@ -40,4 +40,26 @@ public class Presupuesto {
 
     private LocalDate enviadoEn;
     private LocalDate respondidoEn;
+
+    /** Presupuesto mandado a la compañía, a la espera de respuesta. Sin fecha de envío, se toma hoy. */
+    public static Presupuesto enviado(TipoPresupuesto tipo, BigDecimal monto, BigDecimal franquicia, LocalDate enviadoEn) {
+        Presupuesto p = new Presupuesto();
+        p.tipoPresupuesto = tipo;
+        p.estadoPresupuesto = EstadoPresupuesto.ENVIADO;
+        p.montoPresupuestado = monto;
+        p.montoFranquicia = franquicia;
+        p.enviadoEn = enviadoEn != null ? enviadoEn : LocalDate.now();
+        return p;
+    }
+
+    public void aprobar() {
+        estadoPresupuesto = EstadoPresupuesto.APROBADO;
+        respondidoEn = LocalDate.now();
+    }
+
+    public void rechazar(String motivo) {
+        estadoPresupuesto = EstadoPresupuesto.RECHAZADO;
+        motivoRechazo = motivo.trim();
+        respondidoEn = LocalDate.now();
+    }
 }

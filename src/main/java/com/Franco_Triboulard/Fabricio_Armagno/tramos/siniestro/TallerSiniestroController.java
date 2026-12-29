@@ -40,8 +40,8 @@ public class TallerSiniestroController {
             @AuthenticationPrincipal Jwt jwt,
             @Valid @RequestBody NuevoSiniestroRequest request)
     {
-        Long tallerId = UsuarioActual.de(jwt).tallerIdRequerido();
-        return ResponseEntity.ok(siniestroService.crearSiniestro(request, tallerId));
+        UsuarioActual yo = UsuarioActual.de(jwt);
+        return ResponseEntity.ok(siniestroService.crearSiniestro(request, yo.tallerIdRequerido(), yo.usuarioId()));
     }
 
     @PatchMapping("/{id}/productor")
@@ -49,9 +49,9 @@ public class TallerSiniestroController {
             @AuthenticationPrincipal Jwt jwt,
             @PathVariable Long id,
             @RequestBody CambioProductorRequest request){
-        Long tallerId = UsuarioActual.de(jwt).tallerIdRequerido();
+        UsuarioActual yo = UsuarioActual.de(jwt);
 
-        return ResponseEntity.ok(siniestroService.cambiarProductor(id, request, tallerId));
+        return ResponseEntity.ok(siniestroService.cambiarProductor(id, request, yo.tallerIdRequerido(), yo.usuarioId()));
     }
 
 

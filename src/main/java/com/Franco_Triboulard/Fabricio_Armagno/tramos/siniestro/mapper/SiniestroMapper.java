@@ -6,6 +6,7 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.mapper.ProductorMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.Siniestro;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.NuevoSiniestroRequest;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroDetalleProductorResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroDetalleResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroProductorResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroResponse;
@@ -90,10 +91,40 @@ public class SiniestroMapper {
                 s.getNroSiniestro(),
                 s.getCompania().getNombre(),
                 s.getFechaSiniestro(),
+                s.getFechaCreacion(),
                 s.getNroPoliza(),
                 s.getDaniosDeclarados(),
                 s.getEstadoActual(),
                 s.isFueraDelTaller(),
+                s.getLlegadaEstimadaRepuestos(),
+                s.getProveedorRepuestos(),
+                vehiculoMapper.toResponse(s.getVehiculo()),
+                s.getAseguradoNombre(),
+                s.getAseguradoTelefono(),
+                productorMapper.toResponse(s.getProductor()),
+                tallerMapper.toResumenResponse(s.getTaller()),
+                movimientoMapper.toResponseList(s.getMovimientos()),
+                presupuestoMapper.toResponseList(s.getPresupuestos()),
+                trabajoAparteMapper.toResponseList(s.getTrabajosAparte())
+        );
+    }
+
+    public SiniestroDetalleProductorResponse toResponseDetalleProductor(Siniestro s) {
+        if (s == null) {
+            return null;
+        }
+
+        return new SiniestroDetalleProductorResponse(
+                s.getId(),
+                s.getNroSiniestro(),
+                s.getCompania().getNombre(),
+                s.getFechaSiniestro(),
+                s.getFechaCreacion(),
+                s.getNroPoliza(),
+                s.getDaniosDeclarados(),
+                s.getEstadoActual(),
+                s.isFueraDelTaller(),
+                s.getLlegadaEstimadaRepuestos(),
                 vehiculoMapper.toResponse(s.getVehiculo()),
                 s.getAseguradoNombre(),
                 s.getAseguradoTelefono(),

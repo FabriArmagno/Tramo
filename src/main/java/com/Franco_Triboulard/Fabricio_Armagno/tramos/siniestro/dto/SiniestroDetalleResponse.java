@@ -8,6 +8,7 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller.dto.TallerResumenRes
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.trabajoAparte.dto.TrabajoAparteResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.vehiculo.dto.VehiculoResponse;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.util.List;
 
 public record SiniestroDetalleResponse(
@@ -15,10 +16,13 @@ public record SiniestroDetalleResponse(
         String numeroSiniestro,
         String compania,
         LocalDate fechaSiniestro,
+        LocalDateTime fechaCreacion,
         String poliza,
         String daniosDeclarados,
         EstadoSiniestro estadoActual,
         boolean fueraDelTaller,
+        LocalDate llegadaEstimadaRepuestos,
+        String proveedorRepuestos,
         VehiculoResponse vehiculoResponse,
         String nombreAsegurado,
         String telefonoAsegurado,

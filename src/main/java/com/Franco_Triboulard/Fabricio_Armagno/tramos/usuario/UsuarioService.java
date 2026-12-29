@@ -56,6 +56,10 @@ public class UsuarioService {
         return usuarioRepository.save(usuario);
     }
 
+    public Usuario referencia(Long usuarioId) {
+        return usuarioRepository.getReferenceById(usuarioId);
+    }
+
     /** Datos comunes a todas las altas. El email se normaliza y tiene que ser único (409 si ya existe). */
     private Usuario nuevoUsuario(String nombre, String apellido, String email, Rol rol, Taller taller) {
         String emailNormalizado = normalizarEmail(email);

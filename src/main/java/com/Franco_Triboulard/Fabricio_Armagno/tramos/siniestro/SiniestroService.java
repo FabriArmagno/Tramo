@@ -37,7 +37,7 @@ public class SiniestroService {
     private final SiniestroMapper siniestroMapper;
 
     @Transactional
-    public SiniestroResponse crearSiniestro(NuevoSiniestroRequest req, Long tallerId) {
+    public SiniestroResponse crearSiniestro(NuevoSiniestroRequest req, Long tallerId, Long usuarioId) {
         Taller taller = tallerService.referencia(tallerId);
         Compania compania = companiaService.obtener(req.companiaId());
 
@@ -50,7 +50,7 @@ public class SiniestroService {
         s.setTaller(taller);
         s.setCompania(compania);
 
-        movimientoService.nuevoMovimiento(s, EstadoSiniestro.inicial(req.yaEnTaller()), req.observacion());
+        movimientoService.nuevoMovimiento(s, EstadoSiniestro.inicial(req.yaEnTaller()), req.observacion(), usuarioId);
 
         if(!req.yaEnTaller()){
             turnoService.crearTurno(TipoTurno.INGRESO, req.fechaIngreso(), req.horaIngreso(), s);
@@ -79,14 +79,14 @@ public class SiniestroService {
         return siniestroMapper.toResponseDetalle(siniestro);
     }
 
-    public SiniestroDetalleResponse getSiniestroByIdAndProductorId(Long idSiniestro, Long productorId) {
+    public SiniestroDetalleProductorResponse getSiniestroByIdAndProductorId(Long idSiniestro, Long productorId) {
         Siniestro siniestro = siniestroRepository.findByIdAndProductorId(idSiniestro, productorId)
                 .orElseThrow(this::noEncontrado);
 
-        return siniestroMapper.toResponseDetalle(siniestro);
+        return siniestroMapper.toResponseDetalleProductor(siniestro);
     }
 
-    public SiniestroDetalleResponse cambiarProductor(Long idSiniestro, CambioProductorRequest req, Long tallerId) {
+    public SiniestroDetalleResponse cambiarProductor(Long idSiniestro, CambioProductorRequest req, Long tallerId, Long usuarioId) {
         Siniestro siniestro = siniestroRepository.findByIdAndTallerId(idSiniestro, tallerId)
                 .orElseThrow(this::noEncontrado);
 
@@ -98,7 +98,7 @@ public class SiniestroService {
         }
 
         siniestro.setProductor(nuevo);
-        movimientoService.nuevoMovimiento(siniestro, null, textoCambio(anterior, nuevo));
+        movimientoService.nuevoMovimiento(siniestro, null, textoCambio(anterior, nuevo), usuarioId);
 
         return siniestroMapper.toResponseDetalle(siniestroRepository.save(siniestro));
     }
