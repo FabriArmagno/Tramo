@@ -49,6 +49,7 @@ public class SiniestroService {
         Siniestro s = siniestroMapper.toEntity(req, vehiculo, productor);
         s.setTaller(taller);
         s.setCompania(compania);
+        s.setYaEnTaller(req.yaEnTaller());
 
         movimientoService.nuevoMovimiento(s, EstadoSiniestro.inicial(req.yaEnTaller()), req.observacion());
 

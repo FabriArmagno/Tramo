@@ -71,8 +71,8 @@ public class Siniestro {
     @Column(name = "estado_actual", nullable = false, length = 30)
     private EstadoSiniestro estadoActual;
 
-    @Column(name = "fuera_del_taller", nullable = false)
-    private boolean fueraDelTaller;
+    @Column(name = "ya_en_taller", nullable = false)
+    private boolean yaEnTaller;
 
     @Column(name = "creado_en", nullable = false)
     private LocalDateTime fechaCreacion;

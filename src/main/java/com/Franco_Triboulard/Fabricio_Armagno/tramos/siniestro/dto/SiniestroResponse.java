@@ -16,7 +16,7 @@ public record SiniestroResponse(
         String daniosDeclarados,
         String nroPoliza,
         EstadoSiniestro estadoActual,
-        boolean fueraDelTaller,
+        boolean yaEnTaller,
         LocalDateTime fechaCreacion,
         VehiculoResponse vehiculo,
         String productorNombre

@@ -53,7 +53,7 @@ public class SiniestroMapper {
                 s.getDaniosDeclarados(),
                 s.getNroPoliza(),
                 s.getEstadoActual(),
-                s.isFueraDelTaller(),
+                s.isYaEnTaller(),
                 s.getFechaCreacion(),
                 vehiculoMapper.toResponse(s.getVehiculo()),
                 s.getProductor().getUsuario().getNombre() + " " + s.getProductor().getUsuario().getApellido()
@@ -74,7 +74,7 @@ public class SiniestroMapper {
                 s.getDaniosDeclarados(),
                 s.getNroPoliza(),
                 s.getEstadoActual(),
-                s.isFueraDelTaller(),
+                s.isYaEnTaller(),
                 s.getFechaCreacion(),
                 vehiculoMapper.toResponse(s.getVehiculo())
         );
@@ -93,15 +93,15 @@ public class SiniestroMapper {
                 s.getNroPoliza(),
                 s.getDaniosDeclarados(),
                 s.getEstadoActual(),
-                s.isFueraDelTaller(),
+                s.isYaEnTaller(),
                 vehiculoMapper.toResponse(s.getVehiculo()),
                 s.getAseguradoNombre(),
                 s.getAseguradoTelefono(),
+                s.getFechaCreacion(),
                 productorMapper.toResponse(s.getProductor()),
                 tallerMapper.toResumenResponse(s.getTaller()),
                 movimientoMapper.toResponseList(s.getMovimientos()),
-                presupuestoMapper.toResponseList(s.getPresupuestos()),
-                trabajoAparteMapper.toResponseList(s.getTrabajosAparte())
+                presupuestoMapper.toResponseList(s.getPresupuestos())
         );
     }
 
