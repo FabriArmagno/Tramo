@@ -74,6 +74,13 @@ public class Siniestro {
     @Column(name = "ya_en_taller", nullable = false)
     private boolean yaEnTaller;
 
+    // Se cargan al pasar a ESPERANDO_REPUESTOS
+    @Column(name = "llegada_estimada_repuestos")
+    private LocalDate llegadaEstimadaRepuestos;
+
+    @Column(name = "proveedor_repuestos", length = 120)
+    private String proveedorRepuestos;
+
     @Column(name = "creado_en", nullable = false)
     private LocalDateTime fechaCreacion;
 
@@ -106,5 +113,15 @@ public class Siniestro {
     public void agregarTurno(Turno t){
         turnos.add(t);
         t.setSiniestro(this);
+    }
+
+    public void agregarTrabajoAparte(TrabajoAparte t){
+        trabajosAparte.add(t);
+        t.setSiniestro(this);
+    }
+
+    public void agregarPresupuesto(Presupuesto p){
+        presupuestos.add(p);
+        p.setSiniestro(this);
     }
 }

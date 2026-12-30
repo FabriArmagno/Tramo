@@ -20,6 +20,8 @@ public record SiniestroDetalleResponse(
         String daniosDeclarados,
         EstadoSiniestro estadoActual,
         boolean yaEnTaller,
+        LocalDate llegadaEstimadaRepuestos,
+        String proveedorRepuestos,
         VehiculoResponse vehiculoResponse,
         String nombreAsegurado,
         String telefonoAsegurado,
@@ -27,5 +29,6 @@ public record SiniestroDetalleResponse(
         ProductorResponse productorResponse,
         TallerResumenResponse tallerResponse,
         List<MovimientoResponse>movimientos,
-        List<PresupuestoResponse> presupuesto
+        List<PresupuestoResponse> presupuesto,
+        List<TrabajoAparteResponse>trabajoApartes
 ) {}

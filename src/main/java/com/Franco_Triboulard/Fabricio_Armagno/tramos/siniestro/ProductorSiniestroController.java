@@ -1,7 +1,7 @@
 package com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro;
 
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.security.UsuarioActual;
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroDetalleResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroDetalleProductorResponse;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroProductorResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -27,7 +27,7 @@ public class ProductorSiniestroController {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<SiniestroDetalleResponse>detalleSiniestro(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id){
+    public ResponseEntity<SiniestroDetalleProductorResponse>detalleSiniestro(@AuthenticationPrincipal Jwt jwt, @PathVariable Long id){
         Long productorId = UsuarioActual.de(jwt).productorIdRequerido();
         return ResponseEntity.ok(siniestroService.getSiniestroByIdAndProductorId(id, productorId));
     }

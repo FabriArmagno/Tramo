@@ -5,10 +5,7 @@ import com.Franco_Triboulard.Fabricio_Armagno.tramos.presupuesto.mapper.Presupue
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.Productor;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.productor.mapper.ProductorMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.Siniestro;
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.NuevoSiniestroRequest;
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroDetalleResponse;
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroProductorResponse;
-import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.SiniestroResponse;
+import com.Franco_Triboulard.Fabricio_Armagno.tramos.siniestro.dto.*;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.taller.mapper.TallerMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.trabajoAparte.mapper.TrabajoAparteMapper;
 import com.Franco_Triboulard.Fabricio_Armagno.tramos.vehiculo.Vehiculo;
@@ -56,7 +53,7 @@ public class SiniestroMapper {
                 s.isYaEnTaller(),
                 s.getFechaCreacion(),
                 vehiculoMapper.toResponse(s.getVehiculo()),
-                s.getProductor().getUsuario().getNombre() + " " + s.getProductor().getUsuario().getApellido()
+                nombreProductor(s.getProductor())
         );
     }
 
@@ -94,6 +91,8 @@ public class SiniestroMapper {
                 s.getDaniosDeclarados(),
                 s.getEstadoActual(),
                 s.isYaEnTaller(),
+                s.getLlegadaEstimadaRepuestos(),
+                s.getProveedorRepuestos(),
                 vehiculoMapper.toResponse(s.getVehiculo()),
                 s.getAseguradoNombre(),
                 s.getAseguradoTelefono(),
@@ -101,8 +100,43 @@ public class SiniestroMapper {
                 productorMapper.toResponse(s.getProductor()),
                 tallerMapper.toResumenResponse(s.getTaller()),
                 movimientoMapper.toResponseList(s.getMovimientos()),
-                presupuestoMapper.toResponseList(s.getPresupuestos())
+                presupuestoMapper.toResponseList(s.getPresupuestos()),
+                trabajoAparteMapper.toResponseList(s.getTrabajosAparte())
         );
+    }
+
+    public SiniestroDetalleProductorResponse toResponseDetalleProductor(Siniestro s) {
+        if (s == null) {
+            return null;
+        }
+
+        return new SiniestroDetalleProductorResponse(
+                s.getId(),
+                s.getNroSiniestro(),
+                s.getCompania().getNombre(),
+                s.getFechaSiniestro(),
+                s.getFechaCreacion(),
+                s.getNroPoliza(),
+                s.getDaniosDeclarados(),
+                s.getEstadoActual(),
+                s.isYaEnTaller(),
+                s.getLlegadaEstimadaRepuestos(),
+                vehiculoMapper.toResponse(s.getVehiculo()),
+                s.getAseguradoNombre(),
+                s.getAseguradoTelefono(),
+                productorMapper.toResponse(s.getProductor()),
+                tallerMapper.toResumenResponse(s.getTaller()),
+                movimientoMapper.toResponseList(s.getMovimientos()),
+                presupuestoMapper.toResponseList(s.getPresupuestos()),
+                trabajoAparteMapper.toResponseList(s.getTrabajosAparte())
+        );
+    }
+
+    private static String nombreProductor(Productor p) {
+        if (p == null) {
+            return null;
+        }
+        return p.getUsuario().getNombre() + " " + p.getUsuario().getApellido();
     }
 
     private static String trimONull(String valor) {

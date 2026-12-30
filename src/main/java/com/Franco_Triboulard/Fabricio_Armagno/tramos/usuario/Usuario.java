@@ -35,7 +35,7 @@ public class Usuario {
     private String email;
 
     @ToString.Exclude
-    @Column(nullable = false)
+    @Column(nullable = true)
     private String password;
 
     @Enumerated(EnumType.STRING)
@@ -52,4 +52,7 @@ public class Usuario {
     @OneToOne(mappedBy = "usuario", fetch = FetchType.LAZY)
     private Productor productor;
 
+    public boolean isPendienteDeActivacion() {
+        return password == null;
+    }
 }

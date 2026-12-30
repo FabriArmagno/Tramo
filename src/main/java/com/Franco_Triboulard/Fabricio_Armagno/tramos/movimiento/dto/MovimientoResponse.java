@@ -7,6 +7,8 @@ import java.time.LocalDateTime;
 public record MovimientoResponse(
         EstadoSiniestro estadoSiniestro,
         LocalDateTime fechaHora,
-        String observacion
+        String observacion,
+        String repuestosFaltantes,
+        String autor
 ) {
 }
